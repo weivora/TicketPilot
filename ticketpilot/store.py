@@ -29,12 +29,14 @@ class Handbook:
     def __init__(self, records):
         self.docs = {}
         self.index = {}
+        self.keywords = {}
         self.df = Counter()
         for row in records:
             key = row["id"]
             self.docs[key] = {k: v for k, v in row.items() if k != "keywords"}
             tokens = Counter(terms(row["title"] + " " + row["keywords"]))
             self.index[key] = tokens
+            self.keywords[key] = set(row["keywords"].lower().split())
             self.df.update(tokens.keys())
         self.avg = sum(sum(x.values()) for x in self.index.values()) / len(self.index)
 
@@ -44,6 +46,9 @@ class Handbook:
         wanted = set(terms(query))
         for key, tf in self.index.items():
             hits = wanted & tf.keys()
+            # A single incidental title pair (e.g. 校园) is weak evidence.
+            if len(hits) < 2 and not (hits & self.keywords[key]):
+                continue
             norm = 1.2 * (0.25 + 0.75 * sum(tf.values()) / self.avg)
             score = sum(math.log1p((n - self.df[t] + 0.5) / (self.df[t] + 0.5))
                         * tf[t] * 2.2 / (tf[t] + norm) for t in sorted(hits))
