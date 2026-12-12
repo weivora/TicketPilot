@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TicketPilot · 智维工单助手</title>
+  <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand"><img src="/mark.svg" width="36" height="36" alt="">TicketPilot</div>
+    <button class="new" id="reset"><i data-icon="plus"></i>新建对话</button>
+    <h2>工单概览</h2>
+    <div class="nav">
+      <button data-q="列出全部工单"><i data-icon="stack"></i>全部工单<b id="total">—</b></button>
+      <button data-q="列出未解决的工单"><i data-icon="inbox"></i>待跟进<b id="open">—</b></button>
+      <button data-q="列出超时工单，按优先级排序"><i data-icon="clock"></i>已超时<b id="overdue">—</b></button>
+      <button data-q="统计近 7 天的工单和解决率"><i data-icon="chart"></i>近七天报告</button>
+    </div>
+    <h2>优先跟进</h2><div id="recent"></div>
+    <div class="data"><i data-icon="db"></i><div>校园服务台<p id="sample">本地模拟数据</p></div></div>
+  </aside>
+  <main>
+    <header>
+      <button class="icon" id="menu" aria-label="工单导航"><i data-icon="menu"></i></button>
+      <h1>智维工单助手</h1><span id="mode">本地模式</span>
+      <button class="ghost" id="export"><i data-icon="download"></i><span>导出记录</span></button>
+    </header>
+    <div id="feed"><div id="chat" aria-live="polite"></div></div>
+    <section class="composer">
+      <div id="suggestions"></div>
+      <form id="ask">
+        <textarea rows="2" maxlength="600" id="question" aria-label="工单问题" placeholder="输入工单号、故障现象，或直接追问…"></textarea>
+        <button id="send" aria-label="发送提问" title="发送提问"><i data-icon="up"></i></button>
+      </form>
+      <div class="note" id="note">仅使用模拟数据 · 只读查询 · 回复草稿需人工审核</div>
+    </section>
+  </main>
+  <div id="veil"></div>
+</body>
+</html>
