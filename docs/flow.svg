@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 392" width="1160" height="392" role="img" aria-labelledby="title desc">
+ <title id="title">TicketPilot 工单处理流程示例</title>
+ <desc id="desc">查询四条超时工单，优先跟进 WO-1024，检索无线网络掉线指南 KB-01，生成待人工审核的回复。</desc>
+ <defs>
+  <style>
+    text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#192d4d}
+    .label{font-size:17px;font-weight:600;fill:#52709a}
+    .key{font-size:24px;font-weight:700}
+    .desc{font-size:18px;fill:#475c77}
+    .tool{font-size:16px;font-family:Consolas,monospace;fill:#2656d2}
+    .line{fill:none;stroke:#6285d5;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+ </defs>
+ <rect width="1160" height="392" rx="22" fill="#f0f5ff"/>
+ <rect x="36" y="30" width="42" height="42" rx="13" fill="#2854db"/>
+ <path d="M43 47 70 37 60 64l-5-10z" fill="#fff"/>
+ <path d="m55 54 9-10-12 8z" fill="#9bdcfe"/>
+ <text x="94" y="59" font-size="26" font-weight="700">TicketPilot</text>
+ <path d="M263 38v26" stroke="#b9c9e2" stroke-width="2"/>
+ <text x="283" y="58" font-size="21" font-weight="600">从超时工单到回复草稿</text>
+ <text x="1120" y="58" class="label" text-anchor="end">校园 IT 服务台   /   模拟数据</text>
+ <g fill="#fff" stroke="#dbe4f6">
+  <rect x="36" y="99" width="330" height="206" rx="16"/>
+  <rect x="415" y="99" width="330" height="206" rx="16"/>
+  <rect x="794" y="99" width="330" height="206" rx="16"/>
+ </g>
+ <path d="M378 202h24m-8-8 8 8-8 8M757 202h24m-8-8 8 8-8 8" class="line"/>
+ <g transform="translate(60 0)">
+  <text y="139" class="label">01   /   哪些工单超时了？</text>
+  <text y="190" class="key">4 条超时工单</text>
+  <text y="227" class="desc">首条 WO-1024，P1，超时 4h</text>
+  <text y="273" class="tool">list_tickets</text>
+ </g>
+ <g transform="translate(439 0)">
+  <text y="139" class="label">02   /   第一条怎么处理？</text>
+  <text y="190" class="key">教学楼无线网频繁掉线</text>
+  <text y="227" class="desc">命中 KB-01，返回三步排查建议</text>
+  <text y="273" class="tool">get_ticket → search_kb</text>
+ </g>
+ <g transform="translate(818 0)">
+  <text y="139" class="label">03   /   给它写一段回复</text>
+  <text y="190" class="key">核实时间、教室和范围</text>
+  <text y="227" class="desc">草稿保留在页面，等待人工审核</text>
+  <text y="273" class="tool">draft_reply</text>
+ </g>
+ <circle cx="47" cy="350" r="6" fill="#138774"/>
+ <text x="65" y="356" font-size="17" fill="#456387">只读查询    ·    基于文档生成草稿    ·    逐步记录调用参数和耗时</text>
+ <text x="1120" y="356" class="tool" text-anchor="end">python demo.py</text>
+</svg>
